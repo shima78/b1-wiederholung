@@ -1,0 +1,138 @@
+/* Building blocks used by several views. */
+
+/* Buttons */
+.btn {
+  min-height: 48px;
+  padding: 8px 22px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--brand);
+  color: var(--card);
+  font-weight: 700;
+  line-height: 1.2;
+  transition: filter .15s, transform .15s;
+}
+.btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: var(--brand); box-shadow: inset 0 0 0 2px var(--brand); }
+.btn-good { background: var(--good); }
+.btn-bad { background: var(--bad); }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+@media (max-width: 559px) {
+  .actions .btn { flex: 1 1 auto; }
+}
+
+/* Loudspeaker */
+.speak {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--brand);
+}
+.speak svg { width: 20px; height: 20px; }
+.speak:hover { background: color-mix(in srgb, var(--brand) 18%, var(--soft)); }
+.speak.is-speaking { background: var(--brand); color: var(--card); }
+.btn-ghost.is-speaking { background: var(--soft); }
+.with-speaker { display: flex; align-items: center; gap: 12px; }
+
+/* Ruled notebook card. --rule is where the red line sits, right below .card-head. */
+.card {
+  --rule: 56px;
+  position: relative;
+  padding: 0 clamp(16px, 4vw, 40px) clamp(20px, 4vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(var(--bad), var(--bad)) 0 var(--rule) / 100% 3px no-repeat,
+    repeating-linear-gradient(transparent 0 35px, var(--line) 35px 36px) 0 calc(var(--rule) + 14px) / 100% 100% no-repeat,
+    var(--card);
+  box-shadow: 0 1px 0 var(--line), 0 18px 40px -22px rgb(70 55 25 / .28);
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: var(--rule);
+  margin-bottom: 26px;
+  font-size: 14px;
+  line-height: 1.25;
+  color: var(--muted);
+}
+.card-head span:last-child { flex: none; }
+.tag { font-weight: 700; color: var(--brand); }
+
+/* Topic chips. --done fills the line at the bottom. They scroll sideways on phones. */
+.chips { display: flex; gap: 8px; margin-bottom: 18px; }
+.chip {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(var(--good), var(--good)) 0 100% / var(--done) 4px no-repeat, var(--card);
+  font-size: 15px;
+}
+.chip small { margin-left: 4px; color: var(--muted); }
+.chip[aria-pressed=true] { background-color: var(--ink); border-color: var(--ink); color: var(--bg); }
+.chip[aria-pressed=true] small { color: var(--line); }
+@media (max-width: 759px) {
+  .chips { margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 10px; overflow-x: auto; }
+}
+@media (min-width: 760px) {
+  .chips { flex-wrap: wrap; }
+}
+
+/* Progress and grades */
+.progress { margin-bottom: 16px; }
+.progress-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.progress-bar { display: flex; height: 12px; margin: 8px 0 6px; border-radius: 99px; background: #ddd2b8; overflow: hidden; }
+.progress-bar i { transition: width .3s; }
+.progress-bar .good { background: var(--good); }
+.progress-bar .bad { background: var(--bad); }
+.progress-stats { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0; font-size: 15px; color: var(--muted); }
+
+.grade {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 99px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 700;
+}
+.grade-1, .grade-2 { background: var(--good); color: #fff; }
+.grade-3, .grade-4 { background: #f0c964; color: #3d2e05; }
+.grade-5 { background: var(--bad); color: #fff; }
+
+/* End of a round */
+.result { padding-top: calc(var(--rule) + 24px); text-align: center; }
+.result-title { position: absolute; inset: 0 16px auto; display: grid; place-items: center; height: var(--rule); margin: 0; font-size: 15px; line-height: 1.2; color: var(--muted); }
+.result-score { margin: 0 0 12px; font: 800 clamp(40px, 11vw, 64px)/1 var(--font-display); }
+.result-pct { margin-left: 6px; font-weight: 700; }
+.result .actions { justify-content: center; }
+
+/* Keyboard hints are useless without a keyboard */
+.keys { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+@media (hover: none) { .keys { display: none; } }
+
+.toast {
+  position: fixed;
+  z-index: 9;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 50%;
+  width: max-content;
+  max-width: min(92vw, 520px);
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 15px;
+  transform: translateX(-50%);
+}
+.toast:empty { display: none; }

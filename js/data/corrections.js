@@ -1,0 +1,23 @@
+/** Corrected mistakes from the course notes. `note` is optional. */
+export const CORRECTIONS = [
+  { wrong: "Zum guten Letzt", right: "Zu guter Letzt" },
+  { wrong: "entschloß", right: "entschloss", note: "After a short vowel: ss." },
+  { wrong: "sich entschließen für", right: "sich entschließen zu", note: "…but: sich entscheiden für." },
+  { wrong: "Die sind die Kinder, denen …", right: "Das sind die Kinder, denen …" },
+  { wrong: "Das ist mein Freund, dessen Katze verschunden ist.", right: "… verschwunden ist." },
+  { wrong: "direntwegen", right: "deinetwegen" },
+  { wrong: "im 1963", right: "1963 / im Jahr 1963" },
+  { wrong: "desto mehrere Aufgaben", right: "desto mehr Aufgaben", note: "mehrere = several; the comparative of viel is mehr." },
+  { wrong: "Sie brauchen nicht mir zu helfen.", right: "Sie brauchen mir nicht zu helfen." },
+  { wrong: "Die Deutsche würden …", right: "Die Deutschen würden …" },
+  { wrong: "die Französer", right: "die Franzosen", note: "n-Deklination" },
+  { wrong: "Der technische Entwiklung hat … Auswirkung auf des Leben.", right: "Die technische Entwicklung hat … Auswirkungen auf das Leben." },
+  { wrong: "… bis heute ist keine Maßnahmen ergriefen wurden.", right: "… bis heute sind keine Maßnahmen ergriffen worden." },
+  { wrong: "in der nationallen Medien", right: "in den nationalen Medien" },
+  { wrong: "Sie habe einen gute Geschmack.", right: "Sie hat einen guten Geschmack." },
+  { wrong: "mit derselben Erfahrungen", right: "mit derselben Erfahrung / mit denselben Erfahrungen" },
+  { wrong: "Der Pullover einlufen", right: "Der Pullover ist eingelaufen." },
+  { wrong: "s. fühlen angesprochen", right: "sich angesprochen fühlen" },
+  { wrong: "Teufelkreis · löschern · Angewonheit · Gebräusche · Schändlinge", right: "Teufelskreis · löchern · Angewohnheit · Gebräuche · Schädlinge" },
+  { wrong: "Die Regierung gibt entweder auf oder bricht ein neuer Krieg aus.", right: "Entweder gibt die Regierung auf, oder es bricht ein neuer Krieg aus." },
+];

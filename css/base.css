@@ -1,0 +1,56 @@
+/* Design tokens, reset and page layout. Styles are mobile-first. */
+:root {
+  --bg: #f3ecdf;
+  --card: #fffbf3;
+  --soft: #ebe3cf;
+  --line: #e9dfca;
+  --ink: #26321f;
+  --muted: #646852;
+  --brand: #3f6e4b;
+  --brand-dark: #3a6346;
+  --on-brand: #fbf6ea;
+  --on-brand-muted: #e7e0c9;
+  --good: #237243;
+  --bad: #ad4d32;
+  --radius: 18px;
+  --gutter: clamp(14px, 4vw, 40px);
+  --font-display: Nunito, system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.55 var(--font-body);
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+button { font: inherit; color: inherit; cursor: pointer; }
+button, summary { touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--bad); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+.container { width: 100%; max-width: calc(860px + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.container-wide { max-width: calc(1180px + 2 * var(--gutter)); }
+.view { padding-block: clamp(16px, 4vw, 40px) 48px; }
+
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,44 @@
+/* Quiz and gap-fill. */
+.question { margin: 0 0 22px; font-size: clamp(20px, 3vw, 26px); line-height: 1.45; }
+.gap { display: inline-block; min-width: 3.5em; border-bottom: 3px solid var(--brand); }
+
+.options { display: grid; gap: 10px; }
+@media (min-width: 600px) { .options { grid-template-columns: 1fr 1fr; } }
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 18px;
+  line-height: 1.35;
+  text-align: left;
+}
+.option b { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; background: var(--soft); font-size: 13px; }
+.option:disabled { color: inherit; cursor: default; }
+.option:hover:enabled { border-color: var(--brand); }
+.option.is-correct { border-color: var(--good); background: color-mix(in srgb, var(--good) 12%, var(--card)); }
+.option.is-wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--card)); text-decoration: line-through; }
+
+.gap-input {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-bottom: 3px solid var(--brand);
+  border-radius: 6px 6px 0 0;
+  background: var(--soft);
+  color: var(--brand);
+  font: inherit;
+}
+.gap-input.is-correct { border-color: var(--good); color: var(--good); }
+.gap-input.is-wrong { border-color: var(--bad); color: var(--bad); }
+.hint { margin: -8px 0 0; font-size: 16px; color: var(--muted); }
+
+.feedback { margin-top: 20px; }
+.feedback:empty { display: none; }
+.feedback p { margin: 0; }

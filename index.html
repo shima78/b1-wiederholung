@@ -1,713 +1,95 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="color-scheme" content="light">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>B1 Wiederholung</title>
-<meta name="claude:search" content="An interactive German B1 review session built from course notes. Practise grammar with a multiple-choice quiz filtered by topic, type the missing word in gap-fill sentences, flip through vocabulary flashcards and read a full explained section for every grammar rule with tables and examples, and listen to German pronunciation of every example, sentence and flashcard. Looks like a linen notebook in warm beige and forest green with leaf decoration and ruled cream cards; also a Deutsch quiz, Karteikarten, Lückentext and grammar cheat sheet.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<style>
-/* VOICE: calm, friendly study tool — a quiet afternoon with your notebook
-   IDEA: a linen notebook with pressed leaves — ruled paper cards, corrections in terracotta
-   PICTURE: the live exercise card itself, large, right under the header
-   COLOUR and TYPE: beige linen ground, forest-sage band, cream cards, terracotta accent; Nunito 900 + Atkinson Hyperlegible
-   LAYOUT: green band with title and score, tabs, one centred card column (max 860px) */
-:root{color-scheme:light dark;--bg:light-dark(#f3ecdf,#12160f);--ink:light-dark(#26321f,#ebe5d3);--mute:light-dark(#6c705b,#a8ad96);--blue:light-dark(#3f6e4b,#93c79f);--band:light-dark(#3a6346,#1b2a1e);--red:light-dark(#b9573b,#ec9373);--green:light-dark(#2f8550,#74d69c);--card:light-dark(#fffbf3,#1a1f16);--line:light-dark(#e9dfca,#2b3324);--soft:light-dark(#ebe3cf,#232b1d)}
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Nunito,system-ui,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
-.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
-.wrap{max-width:860px;margin:0 auto}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.btn{min-height:46px;padding:0 22px;border-radius:99px;border:0;background:var(--blue);color:var(--card);font-weight:700;transition:transform .15s,filter .15s}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.btn.ghost{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#3a6346">
+  <meta name="description" content="Deutsch B1 wiederholen: Grammatik-Quiz, Lückentext, Karteikarten und Regeln mit Aussprache.">
+  <title>B1 Wiederholung</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233a6346'/%3E%3Cpath d='M8 24C8 13 14 8 25 7c0 11-6 16-17 17z' fill='%23f3ecdf'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/exercises.css">
+  <link rel="stylesheet" href="css/flashcards.css">
+  <link rel="stylesheet" href="css/rules.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
 
-<style>
-.top{position:relative;background:var(--band);color:#fbf6ea;padding-bottom:0;overflow:hidden}
-.top::before{content:"";position:absolute;right:-30px;top:-20px;width:340px;height:260px;opacity:.16;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 260' fill='none' stroke='%23f3ecdf' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M40 250C120 190 190 120 320 20'/%3E%3Cg fill='%23f3ecdf' stroke='none'%3E%3Cpath d='M100 205c-30-6-52-30-50-60 30 6 50 30 50 60z'/%3E%3Cpath d='M112 196c6-30 32-50 62-46-6 30-32 50-62 46z'/%3E%3Cpath d='M160 152c-28-10-46-36-40-66 28 10 46 36 40 66z'/%3E%3Cpath d='M172 142c10-28 38-44 66-36-10 28-38 44-66 36z'/%3E%3Cpath d='M222 102c-24-14-36-42-26-70 24 14 36 42 26 70z'/%3E%3Cpath d='M234 92c14-26 44-36 70-24-14 26-44 36-70 24z'/%3E%3Cpath d='M280 56c-18-16-22-44-8-66 18 16 22 44 8 66z'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain}
-.top .wrap{position:relative}
-.top .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between}
-.top h1{font-size:clamp(34px,6vw,52px)}
-.top p{margin:8px 0 0;color:#e7e0c9;max-width:52ch}
-.score{display:flex;gap:10px}
-.score div{background:rgba(255,255,255,.12);border-radius:14px;padding:8px 14px;text-align:right}
-.score b{display:block;font:800 26px/1.1 Nunito,sans-serif;white-space:nowrap}
-.score span{font-size:13px;color:#e7e0c9}
-.spd{border:0;background:rgba(255,255,255,.12);border-radius:14px;padding:8px 14px;text-align:right;color:#fbf6ea;min-height:44px}
-.spd:hover{background:rgba(255,255,255,.22)}
-.spd b{display:block;font:800 26px/1.1 Nunito,sans-serif}
-.say{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--blue);display:inline-grid;place-items:center;vertical-align:middle}
-.say svg{width:20px;height:20px}.say:hover{background:color-mix(in srgb,var(--blue) 18%,var(--soft))}
-.say.on{background:var(--blue);color:var(--card)}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-size:15px;max-width:min(92vw,520px);z-index:9}
-.toast:empty{display:none}
-.tabs{display:flex;gap:4px;margin-top:26px;overflow-x:auto}
-.tabs button{flex:none;min-height:48px;padding:0 18px;border:0;border-radius:14px 14px 0 0;background:transparent;color:#fbf6ea;font-weight:700}.tabs button:hover{background:rgba(255,255,255,.08)}
-.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
-@media(max-width:600px){.tabs{gap:0}.tabs button{padding:0 9px;font-size:15px}.score{flex-wrap:wrap}.score div,.spd{padding:6px 10px}.score b,.spd b{font-size:21px}}
-</style>
-<header class="band top">
-  <div class="wrap">
+<header class="header">
+  <div class="container header-main">
     <div>
       <h1>B1 Wiederholung</h1>
-      <p id="sub">Alles aus deinen Kursnotizen: Grammatik, Wortschatz und Redemittel.</p>
+      <p id="subtitle">Alles aus deinen Kursnotizen: Grammatik, Wortschatz und Redemittel.</p>
     </div>
-    <div class="score" aria-live="polite">
-      <div><b id="sOk">0</b><span>richtig heute</span></div>
-      <div><b id="sPct">–</b><span>Trefferquote</span></div>
-      <button class="spd" id="spd" aria-label="Sprechtempo ändern"><b id="spdv">normal</b><span>Sprechtempo</span></button>
+    <div class="scores">
+      <div class="score"><b id="score-correct">0</b><span>richtig heute</span></div>
+      <div class="score"><b id="score-percent">–</b><span>Trefferquote</span></div>
+      <button class="score" id="speech-rate" aria-label="Sprechtempo ändern"><b id="speech-rate-value">normal</b><span>Sprechtempo</span></button>
     </div>
   </div>
-  <div class="wrap"><nav class="tabs" role="tablist">
-    <button role="tab" data-v="quiz">Quiz</button>
-    <button role="tab" data-v="luecken">Lückentext</button>
-    <button role="tab" data-v="karten">Karteikarten</button>
-    <button role="tab" data-v="regeln">Regeln</button>
-  </nav></div>
+  <div class="container">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-quiz" data-view="quiz" aria-controls="view-quiz">Quiz</button>
+      <button role="tab" id="tab-luecken" data-view="luecken" aria-controls="view-luecken">Lückentext</button>
+      <button role="tab" id="tab-karten" data-view="karten" aria-controls="view-karten">Karteikarten</button>
+      <button role="tab" id="tab-regeln" data-view="regeln" aria-controls="view-regeln">Regeln</button>
+    </div>
+  </div>
 </header>
 
-<style>
-.view{display:none}.view.on{display:block}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.chips button{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:15px}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chips small{opacity:.6;margin-left:4px}
-.card{position:relative;background:var(--card);border-radius:18px;border:1px solid var(--line);padding:30px clamp(18px,4vw,40px) 30px;box-shadow:0 1px 0 var(--line),0 18px 40px -22px rgba(70,55,25,.28);background-image:linear-gradient(var(--red),var(--red)),repeating-linear-gradient(transparent 0 35px,var(--line) 35px 36px);background-size:100% 3px,100% 100%;background-repeat:no-repeat,repeat;background-position:0 64px,0 78px}
-.meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);margin-bottom:40px}
-.tag{font-weight:700;color:var(--blue)}
-.bar{height:4px;background:var(--soft);border-radius:4px;margin:-28px 0 30px}.bar i{display:block;height:100%;background:var(--blue);border-radius:4px;transition:width .3s}
-.q{font-size:clamp(21px,3vw,26px);line-height:1.45;margin:0 0 22px}
-.gap{display:inline-block;min-width:3.5em;border-bottom:3px solid var(--blue);color:var(--blue)}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.opt{display:flex;gap:12px;align-items:center;text-align:left;min-height:56px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-size:18px}
-.opt b{flex:none;width:26px;height:26px;border-radius:6px;background:var(--soft);display:grid;place-items:center;font-size:13px}
-.opt:hover:not(:disabled){border-color:var(--blue)}
-.opt.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,var(--card))}
-.opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card));text-decoration:line-through;text-decoration-color:var(--red)}
-.opt:disabled{cursor:default}
-.fb:empty{display:none}.fb{margin-top:20px;padding-top:4px}
-.fb p{margin:0}.fb strong.y{color:var(--green)}.fb strong.n{color:var(--red)}
-.end{text-align:center;padding:20px 0}.end .big{font:800 64px/1 Nunito,sans-serif;margin:0 0 8px}.end .row{justify-content:center}
-.keys{font-size:13px;color:var(--mute);margin-top:14px}
-@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
-</style>
 <main>
-<section class="view band" id="v-quiz"><div class="wrap">
-  <div class="chips" id="qchips" aria-label="Thema wählen"></div>
-  <div class="card" id="qcard"></div>
-  <p class="keys">Tastatur: 1–4 wählen · Enter weiter</p>
-</div></section>
+  <noscript><p class="container">Diese Seite braucht JavaScript.</p></noscript>
 
-<style>
-.gin{font:inherit;font-size:inherit;color:var(--blue);background:var(--soft);border:0;border-bottom:3px solid var(--blue);border-radius:6px 6px 0 0;padding:0 8px;max-width:100%;min-height:44px}
-.gin.ok{color:var(--green);border-color:var(--green)}.gin.no{color:var(--red);border-color:var(--red)}
-.hint{color:var(--mute);margin:-8px 0 0;font-size:16px}
-</style>
-<section class="view band" id="v-luecken"><div class="wrap">
-  <div class="card" id="gcard"></div>
-  <p class="keys">Tippe die fehlende Form · Enter prüfen · Enter weiter. ß darf auch ss sein.</p>
-</div></section>
+  <section class="view container" id="view-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+    <div class="chips" id="quiz-topics" role="group" aria-label="Thema wählen"></div>
+    <div class="progress" id="quiz-progress"></div>
+    <div class="card" id="quiz-card"></div>
+    <p class="keys">Tastatur: 1–4 wählen · Enter weiter</p>
+  </section>
 
-<style>
-.fc{min-height:300px;display:flex;flex-direction:column}
-.face{font:800 clamp(26px,4.4vw,38px)/1.15 Nunito,sans-serif;margin:6px 0 0}
-.back{margin-top:24px;padding-top:18px;border-top:2px dashed var(--line);font-size:20px}
-.back em{display:block;color:var(--mute);font-size:16px;margin-top:6px}
-.fc .row{margin-top:auto;padding-top:24px}
-.btn.no{background:var(--red)}.btn.yes{background:var(--green)}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px;font-size:15px;color:var(--mute)}
-details{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 20px}
-summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}
-.search{width:100%;font-size:16px;min-height:44px;padding:0 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin:6px 0 12px}
-.list{list-style:none;margin:0 0 14px;padding:0}.list li{display:flex;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:16px}
-.list li>div{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.list .m{color:var(--mute)}.list li.known .w::after{content:" ✓";color:var(--green)}
-.facerow{display:flex;gap:14px;align-items:center}.back .facerow{gap:12px}
-@media(max-width:600px){.list li>div{grid-template-columns:minmax(0,1fr);gap:2px}}
-</style>
-<section class="view band" id="v-karten"><div class="wrap">
-  <div class="tools">
-    <span id="cleft"></span>
-    <span class="row" style="margin:0">
-      <button class="btn ghost" id="cdir">Richtung: Deutsch → Englisch</button>
-      <button class="btn ghost" id="creset">Zurücksetzen</button>
-    </span>
-  </div>
-  <div class="card fc" id="ccard"></div>
-  <p class="keys">Leertaste umdrehen · ← nochmal · → weiß ich</p>
-  <details><summary>Alle Ausdrücke durchsuchen</summary>
-    <input class="search" id="csearch" type="search" placeholder="Suchen, z. B. Entscheidung" aria-label="Ausdrücke durchsuchen">
-    <ul class="list" id="clist"></ul>
-  </details>
-</div></section>
+  <section class="view container" id="view-luecken" role="tabpanel" aria-labelledby="tab-luecken" hidden>
+    <div class="progress" id="gap-progress"></div>
+    <div class="card" id="gap-card"></div>
+    <p class="keys">Tippe die fehlende Form · Enter prüfen · Enter weiter. ß darf auch ss sein.</p>
+  </section>
 
-<style>
-#v-regeln .wrap{max-width:1180px}
-.rl{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
-.toc{position:sticky;top:16px;display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 32px);overflow:auto}
-.toc p{margin:0 0 6px 12px;font-size:14px;color:var(--mute)}
-.toc button{flex:none;text-align:left;border:0;background:none;padding:6px 12px;border-radius:8px;font-size:15px;min-height:38px}
-.toc button:hover,.toc button.cur{background:var(--card);color:var(--blue);font-weight:700}
-.sec{background:var(--card);border-radius:18px;border:1px solid var(--line);box-shadow:0 14px 34px -26px rgba(70,55,25,.35);padding:26px clamp(18px,3.5vw,36px) 28px;margin-bottom:18px;scroll-margin-top:16px;border-top:5px solid var(--blue)}
-.sec h2{font-size:clamp(26px,3.6vw,34px);margin-bottom:12px}
-.sec h3{font-size:15px;color:var(--mute);margin:20px 0 6px;font-family:inherit;font-weight:700}
-.intro{margin:0;max-width:68ch}
-.formel{background:var(--soft);border-radius:10px;padding:10px 16px;margin:16px 0 0;font-size:16px}
-.formel div{padding:4px 0}
-.sec .scroll{margin-top:16px}
-.sec table{border-collapse:collapse;width:100%;font-size:16px}
-.sec th,.sec td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.sec th{font-size:14px;color:var(--mute)}.sec td:first-child{font-weight:700}
-.ex{list-style:none;margin:0;padding:0}
-.ex li{display:flex;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
-.ex .de{font-size:18px}.ex .en{display:block;color:var(--mute);font-size:15px}
-mark{background:color-mix(in srgb,var(--blue) 16%,transparent);color:inherit;padding:0 3px;border-radius:3px;font-weight:700}
-.tip{border-left:4px solid var(--red);padding:6px 14px;margin:18px 0 0;font-size:16px}.tip b{color:var(--red)}
-.sec .row{margin-top:20px}
-@media(max-width:900px){.rl{grid-template-columns:minmax(0,1fr)}.toc{position:static;flex-direction:row;overflow-x:auto;max-height:none;padding-bottom:4px}.toc p{display:none}.toc button{background:var(--card);border-radius:99px}}
-.fix{margin-top:36px}.fix h2{font-size:clamp(26px,4vw,34px);margin-bottom:6px}
-.fix>p{color:var(--mute);margin:0 0 14px}
-.fix ul{list-style:none;padding:0;margin:0;background:var(--card);border-radius:14px;padding:4px 20px}
-.fix li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;padding:11px 0;border-top:1px solid var(--line);font-size:16px}.fix li:first-child{border:0}
-.fix s{color:var(--red);text-decoration-thickness:2px}.fix b{color:var(--green)}.fix small{grid-column:1/-1;color:var(--mute)}
-@media(max-width:700px){.rules{grid-template-columns:minmax(0,1fr)}.fix li{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="view band" id="v-regeln"><div class="wrap">
-  <div class="rl">
-  <nav class="toc" id="toc" aria-label="Regeln"></nav>
-  <div>
-  <div id="rules"></div>
-  <div class="fix">
-    <h2>Rotstift: Korrekturen aus deinen Notizen</h2>
-    <p>These sentences were in your notes with a small mistake. The corrected versions are used everywhere in this review.</p>
-    <ul id="fixes"></ul>
-  </div>
-  </div></div>
-</div></section>
-<div class="toast" id="toast" role="status"></div>
+  <section class="view container" id="view-karten" role="tabpanel" aria-labelledby="tab-karten" hidden>
+    <div class="progress" id="card-progress"></div>
+    <div class="card flashcard" id="flashcard"></div>
+    <p class="keys">Leertaste umdrehen · ← nochmal · → weiß ich</p>
+    <div class="deck-tools">
+      <button class="btn btn-ghost" id="card-direction" title="Richtung wechseln"></button>
+      <button class="btn btn-ghost" id="card-reset">Zurücksetzen</button>
+    </div>
+    <details class="word-list">
+      <summary>Alle Ausdrücke durchsuchen</summary>
+      <input id="card-search" type="search" placeholder="Suchen, z. B. Entscheidung" aria-label="Ausdrücke durchsuchen">
+      <ul id="card-list"></ul>
+    </details>
+  </section>
+
+  <section class="view container container-wide" id="view-regeln" role="tabpanel" aria-labelledby="tab-regeln" hidden>
+    <div class="rules-layout">
+      <nav class="rules-nav" id="rules-nav" aria-label="Regeln"></nav>
+      <div>
+        <div id="rules-list"></div>
+        <section class="rule corrections" id="rule-rotstift">
+          <h2>Rotstift: Korrekturen aus deinen Notizen</h2>
+          <p class="intro">These sentences were in your notes with a small mistake. The corrected versions are used everywhere in this review.</p>
+          <ul id="corrections"></ul>
+        </section>
+      </div>
+    </div>
+  </section>
 </main>
 
-<script>
-{
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+<div class="toast" id="toast" role="status"></div>
 
-/* [topic, question, options (first = correct), explanation] */
-const MC=[
-["Adjektiv als Nomen","Zwei Jacken – ich nehme die ___.",["Schwarze","Schwarzen","Schwarzer","schwarz"],"The noun (Jacke) is understood, so the adjective becomes a noun: capital letter, normal adjective ending. die + Akk. feminine → -e."],
-["Adjektiv als Nomen","Ein ___ (bekannt, Mann) hat mir geholfen.",["Bekannter","Bekannte","Bekannten","Bekanntes"],"ein + masculine Nominativ → -er, just like 'ein netter Mann'."],
-["Adjektiv als Nomen","Ich spreche oft mit dem ___ (deutsch, Mann).",["Deutschen","Deutsche","Deutscher","Deutsch"],"mit + Dativ, dem … → -en."],
-["Adjektiv als Nomen","Ich habe gestern ___ (eine Bekannte) geholfen.",["einer Bekannten","einer Bekannte","eine Bekannten","einem Bekannten"],"helfen + Dativ, feminin: einer + -en. Dativ and Genitiv always end in -en."],
-["Adjektiv als Nomen","Frau Müller ist sehr ordentlich. Sie ist die ___ im Team.",["Ordentlichste","ordentlichste","Ordentlichsten","Ordentlicher"],"Superlative used as a noun: capital letter, die + Nom. → -e."],
-["n-Deklination","Ich helfe immer meinem ___, Herrn Müller.",["Nachbarn","Nachbar","Nachbars","Nachbaren"],"Nachbar is an n-noun: every case except Nominativ Singular gets -n. Same for Herr → Herrn."],
-["n-Deklination","Kennst du den neuen ___ dort?",["Studenten","Student","Studente","Studentes"],"Akkusativ of an n-noun → -en."],
-["n-Deklination","Wie ist Ihr ___?",["Name","Namen","Names","Nams"],"Trap: this is Nominativ Singular, so no -n. (Genitiv: des Namens)"],
-["n-Deklination","Der Fotograf zeigt dem ___ die Fotos.",["Kunden","Kunde","Kundes","Kund"],"Dativ of the n-noun Kunde → Kunden."],
-["n-Deklination","Mein Onkel hat eine Tochter und einen ___.",["Jungen","Junge","Jungs","Jung"],"Akkusativ: einen Jungen."],
-["Präteritum","Gestern ___ ich leider keine Zeit.",["hatte","habte","hätte","hat"],"haben → hatte. (hätte is Konjunktiv II)"],
-["Präteritum","Er ___ einen langen Brief. (schreiben)",["schrieb","schreibte","schrob","schreibt"],"Irregular: schreiben – schrieb – geschrieben."],
-["Präteritum","Wir ___ zusammen ins Kino. (gehen)",["gingen","gehten","gangen","ging"],"gehen → ging; wir/sie/Sie add -en: gingen."],
-["Präteritum","Sie ___ sich, die Stelle anzunehmen. (sich entschließen)",["entschloss","entschließte","entschlossen","entschlass"],"entschließen – entschloss – entschlossen. Today it is spelled with ss, not ß."],
-["Präteritum","Ich ___ meine Aufgaben schnell. (erledigen)",["erledigte","erledigt","erledigtete","erledig"],"Regular verb: stem + -te. ich/er/sie/es have the same form."],
-["Relativsatz","Das ist der Hund, ___ ich letzte Woche gefunden habe.",["den","der","dem","dessen"],"finden + Akkusativ, Hund is masculine → den."],
-["Relativsatz","Das sind die Kinder, ___ meine Oma immer hilft.",["denen","die","deren","den"],"helfen + Dativ, plural → denen."],
-["Relativsatz","Das ist die Kollegin, ___ Mann kürzlich gestorben ist.",["deren","dessen","der","die"],"Possession (her husband), feminine → deren."],
-["Relativsatz","Das ist mein Freund, ___ Katze verschwunden ist.",["dessen","deren","der","dem"],"Possession (his cat), masculine → dessen."],
-["Relativsatz","Das ist das Problem, ___ ich Angst habe.",["vor dem","vor das","von dem","an dem"],"Angst haben vor + Dativ; Problem is neuter → vor dem."],
-["Relativsatz","Das ist der Partner, ___ ich immer gewartet habe.",["auf den","auf dem","für den","an den"],"warten auf + Akkusativ → auf den."],
-["obwohl / trotzdem","Anna ist krank. ___ geht sie ins Büro.",["Trotzdem","Obwohl","Deshalb","Weil"],"Unexpected result, main clause with verb in position 2 → trotzdem."],
-["obwohl / trotzdem","Anna geht ins Büro, ___ sie krank ist.",["obwohl","trotzdem","deshalb","denn"],"Subordinate clause with the verb at the end → obwohl."],
-["Futur I","„Es wird morgen wahrscheinlich regnen.“ – Was drückt das Futur hier aus?",["eine Vermutung","einen Plan","eine Warnung","die Vergangenheit"],"werden + Infinitiv with wahrscheinlich/vermutlich = guess or prediction."],
-["Futur I","„Du wirst jetzt sofort dein Zimmer aufräumen!“ – Was ist das?",["eine Aufforderung","eine Vermutung","ein Vorsatz","ein Wunsch"],"Futur I can be a strict order or warning."],
-["Futur I","Wie sagt man es im Alltag meistens?",["Morgen fahre ich nach Berlin.","Morgen werde ich nach Berlin fahren werden.","Morgen fuhr ich nach Berlin.","Morgen bin ich nach Berlin gefahren."],"For plans, Germans usually use Präsens + a time word."],
-["zu + Infinitiv","Ich habe Angst, die B2-Prüfung ___.",["abzulegen","zu ablegen","ablegen","abgelegt zu"],"Separable verbs: zu goes between prefix and verb → abzulegen."],
-["zu + Infinitiv","Wir haben vor, in Schiras einen Ausflug ___.",["zu machen","machen","zu gemacht","gemacht"],"vorhaben + zu + Infinitiv."],
-["zu + Infinitiv","Welcher Satz ist richtig?",["Ich möchte morgen schwimmen gehen.","Ich möchte morgen zu schwimmen gehen.","Ich möchte morgen schwimmen zu gehen.","Ich möchte zu morgen schwimmen gehen."],"Modal verbs (möchten, können, müssen …) never take zu."],
-["zu + Infinitiv","Es macht mir Spaß, bei Freunden ___.",["zu sein","sein","zu sind","sein zu"],"Es macht Spaß / Es lohnt sich / Es ist schön … + zu + Infinitiv."],
-["bevor / während","___ ich arbeite, höre ich Musik.",["Während","Bevor","Nachdem","Trotzdem"],"Two things at the same time → während."],
-["bevor / während","Ich habe gefrühstückt, ___ ich zur Arbeit gefahren bin.",["bevor","während","nachdem","obwohl"],"First breakfast, then work: the bevor-clause happens later."],
-["Konjunktiv II","Wenn ich Geld ___, würde ich einen Porsche kaufen.",["hätte","habe","hatte","würde"],"Unreal present: hätte / wäre / würde + Infinitiv."],
-["Konjunktiv II","___ ich doch nur etwas mutiger gewesen!",["Wäre","Hätte","War","Würde"],"Wish about the past: wäre/hätte + Partizip. sein → wäre … gewesen."],
-["Konjunktiv II","___ wir doch bloß die erste Wohnung genommen!",["Hätten","Wären","Hatten","Würden"],"nehmen uses haben → hätten … genommen."],
-["Konjunktiv II","Ich ___ nach Berlin umziehen, wenn ich an deiner Stelle wäre.",["würde","werde","wurde","wäre"],"Advice: würde + Infinitiv."],
-["Plusquamperfekt / nachdem","Nachdem ich mit dem Kollegen telefoniert ___, fuhr ich zur Arbeit.",["hatte","habe","hätte","war"],"Main clause in Präteritum → nachdem-clause in Plusquamperfekt (hatte/war + Partizip)."],
-["Plusquamperfekt / nachdem","Nachdem er nach Hause gekommen ___, aß er.",["war","hatte","ist","wurde"],"kommen uses sein → war gekommen."],
-["Plusquamperfekt / nachdem","Nachdem ich gefrühstückt habe, ___ ich zur Arbeit.",["fahre","fuhr","war gefahren","fahrte"],"nachdem-clause in Perfekt → main clause in Präsens."],
-["Genitiv","Das ist das Auto des ___.",["Mannes","Mann","Männern","Manne"],"Masculine/neuter Genitiv: des + -(e)s."],
-["Genitiv","Trotz ___ Schwierigkeiten haben wir es geschafft.",["der","den","die","des"],"trotz + Genitiv, plural → der."],
-["Genitiv","Wegen ___ Problems kommt er später.",["des","dem","das","der"],"wegen + Genitiv, neuter → des Problems."],
-["Gründe","Anna geht nicht ins Büro, ___ sie ist krank.",["denn","weil","deshalb","wegen"],"denn: normal word order (verb in position 2)."],
-["Gründe","___ der Krankheit bleibt Anna zu Hause.",["Wegen","Weil","Denn","Deshalb"],"Before a noun you need a preposition: wegen + Genitiv."],
-["Gründe","Anna geht nicht ins Büro, sie ist ___ krank.",["nämlich","deshalb","denn","weil"],"nämlich gives the reason and stands after the verb."],
-["Gründe","___ Anna krank ist, geht sie nicht ins Büro.",["Da","Denn","Deshalb","Wegen"],"da = weil, often at the start of the sentence, verb at the end."],
-["Partizip als Adjektiv","das ___ Kind (das Kind, das gerade weint)",["weinende","geweinte","weinte","weinend"],"Partizip I (Infinitiv + d) = happening now, plus the adjective ending."],
-["Partizip als Adjektiv","die ___ E-Mail (die E-Mail, die schon geschrieben ist)",["geschriebene","schreibende","geschrieben","schriebene"],"Partizip II = already finished, plus the adjective ending."],
-["Zweiteilige Konnektoren","Ich habe ___ Geld noch Arbeit.",["weder","entweder","sowohl","zwar"],"weder … noch = neither … nor."],
-["Zweiteilige Konnektoren","Wir feiern entweder zu Hause ___ in einem Café.",["oder","noch","als auch","aber"],"entweder … oder = either … or."],
-["Zweiteilige Konnektoren","Das Auto ist zwar teuer, ___ ich möchte es kaufen.",["aber","sondern","noch","oder"],"zwar … aber = it's true that …, but …"],
-["Zweiteilige Konnektoren","Mein Freund ist nicht nur intelligent, ___ auch sehr fleißig.",["sondern","aber","oder","als"],"nicht nur … sondern auch."],
-["Zweiteilige Konnektoren","Ein Lehrer sollte sowohl geduldig ___ kreativ sein.",["als auch","sondern auch","noch","oder"],"sowohl … als auch = both … and."],
-["brauchen … zu","Du ___ kein Geschenk mitzubringen.",["brauchst","musst","darfst","sollst"],"nicht/kein brauchen + zu = nicht müssen. musst would need no zu."],
-["brauchen … zu","Welcher Satz ist richtig?",["Sie brauchen mir nicht zu helfen.","Sie brauchen nicht mir zu helfen.","Sie brauchen mir zu nicht helfen.","Sie brauchen mir nicht helfen zu."],"nicht stands right before zu + Infinitiv; the pronoun comes first."],
-["je … desto","Je mehr man lernt, ___ besser wird man.",["desto","so","dann","als"],"je + comparative … desto/umso + comparative."],
-["je … desto","Je zuverlässiger er ist, desto ___ Aufgaben muss er übernehmen.",["mehr","mehrere","mehrer","vielen"],"The comparative of viel is mehr. mehrere means 'several'."],
-["je … desto","Je weniger ich schlafe, ___ müder werde ich.",["umso","so viel","als","wie"],"umso works like desto."],
-["denn / ja / doch","Komm ___ rein! (freundliche Einladung)",["doch","ja","denn","eigentlich"],"doch makes a request friendlier."],
-["denn / ja / doch","Was machst du ___ hier?",["denn","doch","ja","nämlich"],"denn makes a question sound friendlier and more curious."],
-["denn / ja / doch","Du bist ___ schon hier! (Überraschung)",["ja","denn","eigentlich","nämlich"],"ja: surprise, or shared knowledge."],
-["Ausdrücke mit es","___ kommen jedes Jahr viele Besucher zum Oktoberfest.",["Es","Das","Sie","Er"],"es can fill position 1 when the real subject comes later."],
-["Verben mit Präposition","Ich habe mich ___ ein Vorstellungsgespräch vorbereitet.",["auf","für","an","zu"],"sich vorbereiten auf + Akkusativ."],
-["Verben mit Präposition","Er ist allergisch ___ Nüsse.",["gegen","auf","von","an"],"allergisch gegen + Akkusativ."],
-["Verben mit Präposition","Mit dieser Antwort habe ich nicht gerechnet. – rechnen ___ = erwarten",["mit","auf","an","für"],"rechnen mit + Dativ."],
-["Verben mit Präposition","Jeder kann etwas ___ Erfolg beitragen.",["zum","für den","auf den","an den"],"beitragen zu + Dativ → zum (zu dem)."],
-["Verben mit Präposition","Ich muss noch ___ das Angebot nachdenken.",["über","an","auf","von"],"nachdenken über, but denken an."],
-["Verben mit Präposition","Auf ihn kann man sich immer ___.",["verlassen","vertrauen","glauben","rechnen"],"sich verlassen auf + Akk. = to rely on."],
-["Verben mit Präposition","Er erkundigt sich ___ meiner Arbeit.",["nach","über","an","von"],"sich erkundigen nach + Dativ."],
-["Fehler finden","Welcher Satz ist richtig?",["Das sind die Kinder, denen meine Oma hilft.","Die sind die Kinder, denen meine Oma hilft.","Das sind die Kinder, die meine Oma hilft.","Das sind die Kinder, deren meine Oma hilft."],"To introduce people: 'Das sind …'. helfen + Dativ → denen."],
-["Fehler finden","Welcher Satz ist richtig?",["Ich bin 1963 geboren.","Ich bin im 1963 geboren.","Ich bin in 1963 geboren.","Ich bin am 1963 geboren."],"A year alone takes no preposition – or say 'im Jahr 1963'."],
-["Fehler finden","Welcher Satz ist richtig?",["Die Deutschen sind meistens pünktlich.","Die Deutsche sind meistens pünktlich.","Die Deutscher sind meistens pünktlich.","Die Deutsch sind meistens pünktlich."],"der Deutsche is an adjective noun; plural with die → -en."],
-["Fehler finden","Welcher Satz ist richtig?",["Ich kenne viele Franzosen.","Ich kenne viele Französer.","Ich kenne viele Franzose.","Ich kenne viele Französen."],"der Franzose – die Franzosen (n-Deklination)."],
-["Fehler finden","Welcher Satz ist richtig?",["Bis heute sind keine Maßnahmen ergriffen worden.","Bis heute ist keine Maßnahmen ergriffen wurden.","Bis heute sind keine Maßnahmen ergriffen wurden.","Bis heute ist keine Maßnahmen ergriffen worden."],"Plural subject → sind. Passive Perfekt: Partizip + worden (not wurden)."],
-["Fehler finden","Welcher Satz ist richtig?",["Die technische Entwicklung hat Auswirkungen auf das Leben.","Der technische Entwicklung hat Auswirkung auf des Leben.","Die technische Entwicklung hat Auswirkungen auf dem Leben.","Der technischen Entwicklung hat Auswirkungen auf das Leben."],"die Entwicklung (-ung = feminine); Auswirkungen auf + Akkusativ."],
-["Fehler finden","Welcher Satz ist richtig?",["Sie hat einen guten Geschmack.","Sie habe einen gute Geschmack.","Sie hat einen gute Geschmack.","Sie hat ein guten Geschmack."],"einen + masculine Akkusativ → guten."],
-["Fehler finden","Welcher Satz ist richtig?",["Das mache ich deinetwegen.","Das mache ich direntwegen.","Das mache ich wegen dich.","Das mache ich dirwegen."],"wegen dir (spoken) = deinetwegen (meinetwegen, seinetwegen …)."],
-["Fehler finden","Welcher Satz ist richtig?",["Ich habe mich zum Umzug entschlossen.","Ich habe mich für den Umzug entschlossen.","Ich habe mich an den Umzug entschlossen.","Ich habe mich über den Umzug entschlossen."],"sich entschließen zu – but sich entscheiden für."],
-["Fehler finden","Welcher Satz ist richtig?",["Der Pullover ist beim Waschen eingelaufen.","Der Pullover hat beim Waschen eingelaufen.","Der Pullover ist beim Waschen eingeläuft.","Der Pullover ist beim Waschen ausgelaufen."],"einlaufen (to shrink) takes sein: ist eingelaufen. Opposite: ausleiern."],
-["Fehler finden","Welcher Satz ist richtig?",["Ich fühle mich von der Anzeige angesprochen.","Ich fühle angesprochen von der Anzeige.","Ich fühle mich von der Anzeige ansprechen.","Ich mich fühle von der Anzeige angesprochen."],"sich angesprochen fühlen = to feel addressed / interested."]
-];
-
-/* [sentence with ___, accepted answers, hint] */
-const GAP=[
-["Es gibt fünf Studentinnen und einen ___ in unserem Kurs.",["Studenten"],"der Student, Akkusativ"],
-["Ich helfe gern meinem ___.",["Nachbarn"],"der Nachbar, Dativ"],
-["Er ___ meine Hilfe nicht an.",["nahm"],"annehmen, Präteritum"],
-["Ich ___ meine Aufgaben schon gestern.",["erledigte"],"erledigen, Präteritum"],
-["Sie ___ früh nach Hause.",["ging"],"gehen, Präteritum"],
-["Das ist die Kollegin, mit ___ ich heute gesprochen habe.",["der"],"Relativpronomen, mit + Dativ"],
-["Das ist der Hund, ___ ich gefunden habe.",["den"],"Relativpronomen, Akkusativ"],
-["Das ist die Frau, ___ Sohn in Berlin studiert.",["deren"],"Relativpronomen, Genitiv"],
-["Es lohnt sich nicht, die Schuhe ___.",["zu kaufen"],"kaufen mit zu"],
-["Ich stelle mir vor, in einem Jahr eine Prüfung ___.",["abzulegen"],"ablegen mit zu (trennbar!)"],
-["Ich habe keine Lust, heute ___.",["zu kochen"],"kochen mit zu"],
-["Wenn ich mehr Zeit ___, würde ich mehr lesen.",["hätte"],"haben, Konjunktiv II"],
-["___ ich doch bloß mehr gelernt!",["Hätte"],"Wunsch über die Vergangenheit"],
-["Nachdem ich gegessen ___, ging ich spazieren.",["hatte"],"Plusquamperfekt mit haben"],
-["Je länger du in Deutschland lebst, ___ besser sprichst du Deutsch.",["desto","umso"],"je … ?"],
-["Die Tasche ___ Frau ist rot.",["der"],"Genitiv, feminin"],
-["Trotz ___ Plans hat es nicht geklappt.",["des"],"Genitiv, maskulin"],
-["Wir ___ im Sommer nach Berlin reisen.",["werden"],"Futur I, wir"],
-["Ich interessiere mich ___ für Sprachen als auch für Sport.",["sowohl"],"… als auch"],
-["Ich habe ___ Zeit noch Lust.",["weder"],"… noch"],
-["Für die Prüfung brauchst du nur die Grammatik ___.",["zu lernen"],"brauchen + zu"],
-["das ___ Kind (lachen, gerade jetzt)",["lachende"],"Partizip I + Endung"],
-["die ___ Tür (schließen, schon fertig)",["geschlossene"],"Partizip II + Endung"],
-["Anna ist krank. ___ geht sie nicht ins Büro.",["Deshalb","Deswegen","Daher","Darum"],"Folge, Verb auf Position 2"],
-["Anna geht ins Büro, ___ sie krank ist.",["obwohl"],"unerwartet, Nebensatz"],
-["___ ich eine Entscheidung treffe, überlege ich gut.",["Bevor"],"zuerst überlegen, dann entscheiden"],
-["Sie ist quasi meine beste Freundin. = Sie ist ___ meine beste Freundin.",["sozusagen","gewissermaßen"],"Synonym für quasi"],
-["Ich bin ___ Ansicht, dass Sprachen wichtig sind.",["der"],"der Ansicht sein (Genitiv)"]
-];
-
-/* [German, English, note] */
-const CARDS=[
-["etw. beschleunigen","to speed sth up, accelerate","Die Methoden beschleunigen den Lernprozess."],
-["sich entscheiden für / eine Entscheidung treffen","to decide / make a decision",""],
-["Die endgültige Entscheidung liegt bei ihm.","The final decision is his.","= Er trifft die endgültige Entscheidung."],
-["sich entschließen zu","to make up one's mind to","Ich habe mich zum Umzug entschlossen."],
-["die Einweihungsparty","housewarming party","einweihen = to inaugurate"],
-["Zu guter Letzt …","last but not least / finally",""],
-["die Abenteuerlust","thirst for adventure","der Wunsch, Abenteuer zu erleben"],
-["Ich enttäusche dich nicht!","I won't let you down!",""],
-["Sie bezogen sich auf meine Arbeit.","They related to my work.","= Sie waren für meine Arbeit relevant."],
-["einen Sonnenbrand bekommen","to get sunburned",""],
-["die Creme auftragen / einreiben","to apply / rub in cream",""],
-["umzingeln","to surround, encircle",""],
-["sich inspirieren lassen von","to be inspired by","Das Spiel ist von etwas anderem inspiriert."],
-["die Tochtergesellschaft","subsidiary company",""],
-["der Realität nahe kommen","to come close to reality",""],
-["die Vetternwirtschaft / Vitamin B","nepotism / connections",""],
-["geschweige denn","let alone",""],
-["beängstigend / gruselig","frightening / creepy",""],
-["erledigen – Schon erledigt!","to get done – Already done!","Hausaufgaben erledigen"],
-["Das ist nicht jedermanns Sache.","It's not everyone's cup of tea.",""],
-["ertragen / aushalten","to bear, stand","Ich kann den Lärm nicht ertragen."],
-["jdn. mit Fragen löchern","to pester sb with questions",""],
-["mit jdm. gut zurechtkommen","to get along well with sb",""],
-["das Empfehlungsschreiben","letter of recommendation",""],
-["einen Antrag stellen","to submit an application","= um etw. bitten"],
-["energiegeladen / familienorientiert","full of energy / family-oriented",""],
-["eine Frist festlegen","to set a deadline",""],
-["etw. als unhöflich auffassen","to take sth as rude",""],
-["jdm. in den Rücken fallen","to stab sb in the back","≠ jdn. im Rücken haben (to have sb's support)"],
-["nirgendwo sonst","nowhere else",""],
-["in einem Teufelskreis stecken","to be stuck in a vicious circle",""],
-["Ich habe mein Bestes gegeben.","I did my best.",""],
-["unberechenbar / unvorhersehbar","unpredictable",""],
-["jdn. im Griff haben","to have sb under control","= unter Kontrolle haben"],
-["wohlhabend","wealthy, well-off",""],
-["Ich bin der Ansicht, dass …","I'm of the opinion that …",""],
-["Das geht mich nichts an.","That's none of my business.","= Das betrifft mich nicht."],
-["sich genieren / sich zieren","to be embarrassed / to be coy",""],
-["jdn. zu etw. drängen","to push sb into sth","Er besteht darauf, dass …"],
-["Sitten und Gebräuche","customs and traditions",""],
-["schieflaufen","to go wrong","= Pech haben"],
-["Wert legen auf","to attach importance to","Sie legen keinen Wert darauf."],
-["einen blöden Spruch machen","to make a stupid remark",""],
-["jdm. etw. übelnehmen","to hold sth against sb","Sie sind schon beleidigt."],
-["sich erkundigen nach","to inquire about","= nachfragen, sich umhören"],
-["aus Neid","out of envy",""],
-["Ich habe es eilig.","I'm in a hurry.","Wir haben es nicht eilig!"],
-["jdm. / etw. entsprechen","to match, correspond to","Die Stelle entspricht meinen Fähigkeiten."],
-["angeberisch / großspurig","boastful",""],
-["sich überschätzen ↔ unterschätzen","to overestimate ↔ underestimate oneself",""],
-["selbstbewusst auftreten","to come across confidently","Selbstvertrauen haben"],
-["hinter jds. Rücken lästern","to badmouth sb behind their back",""],
-["Mitgefangen, mitgehangen!","We're in this together (for better or worse).",""],
-["Das kommt nicht infrage!","That's out of the question!",""],
-["Gassi gehen","to walk the dog",""],
-["aus der Fassung geraten","to lose one's composure",""],
-["jdn. berücksichtigen / in Betracht ziehen","to take sb into consideration","für künftige Stellen"],
-["kontaktfreudig = gesellig","sociable",""],
-["gelassen ↔ gestresst","calm ↔ stressed",""],
-["sich vor der Arbeit drücken","to shirk work",""],
-["etw. aufschieben / hinauszögern","to put sth off, procrastinate",""],
-["beitragen zu","to contribute to",""],
-["Mir ist nicht danach.","I don't feel like it.","= Ich habe keine Lust darauf."],
-["rechnen mit","to expect, count on","= etw. erwarten"],
-["etw. in die Praxis umsetzen","to put sth into practice","die Umsetzung"],
-["Dumm gelaufen!","Tough luck! / Bad luck!",""],
-["Wer ist dran? – Ich bin dran.","Whose turn is it? – It's my turn.",""],
-["einlaufen ↔ ausleiern","to shrink ↔ to stretch out (clothes)",""],
-["die Angewohnheit","habit","eine schlechte Angewohnheit"],
-["jdn. ermutigen","to encourage sb",""],
-["begabt sein für","to be gifted at","Er hat Talent dafür."],
-["Die Feier ist geplatzt.","The party fell through.","Umso besser!"],
-["volljährig ↔ minderjährig","of age ↔ underage",""],
-["der Betriebsausflug","company outing",""],
-["ziehen ↔ schieben","to pull ↔ to push",""],
-["die Initiative ergreifen","to take the initiative",""],
-["etw. beherrschen","to master sth","Er beherrscht seine Arbeit."],
-["sich ehrenamtlich engagieren","to volunteer",""],
-["die Patenschaft übernehmen","to become a sponsor / godparent",""],
-["Grenzen setzen","to set boundaries",""],
-["übrigens / tatsächlich / ausgerechnet","by the way / actually / of all things",""],
-["die Luftfeuchtigkeit","humidity",""],
-["vertraut sein mit","to be familiar with","= etw. kennen"],
-["ausschließlich","exclusively","Ich arbeite ausschließlich von zu Hause."],
-["die Errungenschaft","achievement",""],
-["jdm. etw. aufhalsen","to saddle sb with sth",""],
-["die Dämmerung","dusk / twilight",""],
-["gründlich und streng","thorough and strict",""],
-["die Ausbeutung","exploitation",""],
-["von Schädlingen befallen","infested with pests",""],
-["der Mangel an","shortage of","ein Mangel an Arbeitskräften"],
-["verpflichtend / obligatorisch","mandatory","Die Teilnahme ist nicht verpflichtend."],
-["sich angesprochen fühlen","to feel addressed, be interested","= Interesse haben an"],
-["hiermit / anbei","herewith / enclosed","(in letters and emails)"],
-["sich bewähren","to prove oneself",""],
-["gelingen ↔ scheitern","to succeed ↔ to fail","Es ist mir gelungen."],
-["neidisch sein auf","to be envious of",""]
-];
-
-/* Rule sections. [x] marks highlighted words in examples. */
-const RULES=[
-{id:"adj-nomen",t:"Adjektiv als Nomen",quiz:"Adjektiv als Nomen",
-intro:"When it's clear which noun you mean, or the meaning is “a person/thing that is …”, the adjective becomes the noun. It gets a <b>capital letter</b> but keeps <b>exactly the ending</b> it would have in front of a noun.",
-form:["der / die / das + Adjektiv<mark>-e</mark> → der Deutsche, die Kranke","ein / kein / mein + Adjektiv<mark>-er / -e / -es</mark> → ein Deutscher, eine Deutsche","Plural: die Deutsch<mark>en</mark> · ohne Artikel: Deutsch<mark>e</mark>"],
-table:[["Kasus","maskulin","feminin","neutral","Plural"],["Nominativ","der Bekannte · ein Bekannter","die Bekannte · eine Bekannte","das Neue · ein Neues","die Bekannten · Bekannte"],["Akkusativ","den Bekannten · einen Bekannten","die Bekannte · eine Bekannte","das Neue · ein Neues","die Bekannten · Bekannte"],["Dativ","dem Bekannten · einem Bekannten","der Bekannten · einer Bekannten","dem Neuen · einem Neuen","den Bekannten · Bekannten"],["Genitiv","des Bekannten · eines Bekannten","der Bekannten · einer Bekannten","des Neuen · eines Neuen","der Bekannten · Bekannter"]],
-ex:[["Das sind zwei Jacken. Ich nehme die [Schwarze].","There are two jackets. I'll take the black one."],["Frau Müller ist die [Ordentlichste] im Team.","Ms Müller is the tidiest one on the team."],["Ein [Bekannter] hat mir geholfen.","An acquaintance helped me."],["Ich habe [einer Bekannten] geholfen.","I helped an acquaintance (a woman). Dativ feminin."],["Das Buch gehört [einer Deutschen].","The book belongs to a German woman."],["Die [Deutschen] sind meistens pünktlich.","Germans are usually punctual."],["Das Kind ist frech. Es ist ein [Freches]!","The child is cheeky. It's a cheeky one!"]],
-tip:"Shortcut: in the Dativ and Genitiv the ending is always -en (except Genitiv plural without an article: Bekannter). Only Nominativ and Akkusativ change with the article. Very common: der/die Deutsche, Bekannte, Erwachsene, Kranke, Angestellte, Verwandte, Jugendliche, Vorsitzende."},
-
-{id:"n-dekl",t:"n-Deklination",quiz:"n-Deklination",
-intro:"A group of <b>masculine</b> nouns adds <b>-n / -en in every case except Nominativ Singular</b>. Most are people or animals ending in -e, or foreign words ending in -ent, -ant, -ist, -oge, -graf, -at.",
-table:[["Kasus","Singular","Plural"],["Nominativ","der Student","die Studenten"],["Akkusativ","den Studenten","die Studenten"],["Dativ","dem Studenten","den Studenten"],["Genitiv","des Studenten","der Studenten"]],
-form:["-e: der Junge, Kunde, Kollege, Zeuge, Hase, Franzose, Name","-ent / -ant: Student, Praktikant, Präsident","-ist / -oge / -graf / -at: Journalist, Pädagoge, Fotograf, Kandidat, Soldat","außerdem: Herr (→ Herrn), Nachbar, Mensch, Bär"],
-ex:[["Mein Onkel hat eine Tochter und einen [Jungen].","My uncle has a daughter and a boy."],["Es gibt fünf Studentinnen und einen [Studenten] in unserem Kurs.","There are five female students and one male student in our course."],["Ich helfe immer meinem [Nachbarn], [Herrn] Müller.","I always help my neighbour, Mr Müller."],["Ich kann mir seinen [Namen] nicht merken.","I can't remember his name."],["Ich kenne viele [Franzosen].","I know a lot of French people."]],
-tip:"Name, Gedanke and Glaube also add -s in the Genitiv: des Namens. Herr → Herrn in the Singular, but die Herren in the Plural."},
-
-{id:"praeteritum",t:"Präteritum",quiz:"Präteritum",
-intro:"The simple past. In <b>writing</b> (stories, reports, news) it is the normal past tense. In <b>speaking</b> Germans mostly use the Perfekt – except for sein, haben, the modal verbs and a few others (es gab, ich dachte, ich wusste).",
-table:[["","regelmäßig: machen","unregelmäßig: geben","haben","sein"],["ich","machte","gab","hatte","war"],["du","machtest","gabst","hattest","warst"],["er / sie / es","machte","gab","hatte","war"],["wir","machten","gaben","hatten","waren"],["ihr","machtet","gabt","hattet","wart"],["sie / Sie","machten","gaben","hatten","waren"]],
-form:["ich = er / sie / es (no -t ending!) · wir = sie / Sie"],
-ex:[["Ich [erledigte] meine Aufgaben.","I did my tasks. (written)"],["Ich [habe] meine Aufgaben [erledigt].","Same meaning – Perfekt, used in speaking."],["Ich [hatte] meine Aufgaben [erledigt].","Plusquamperfekt: I had done my tasks."],["Er [nahm] das Geld und [ging].","He took the money and left."],["Ich [entschloss] mich, nach Deutschland zu gehen.","I decided to go to Germany."]],
-tip:"Learn irregular verbs in three forms: geben – gab – gegeben · nehmen – nahm – genommen · essen – aß – gegessen · schreiben – schrieb – geschrieben · gehen – ging – gegangen · entschließen – entschloss – entschlossen."},
-
-{id:"plusquam",t:"Plusquamperfekt und nachdem",quiz:"Plusquamperfekt / nachdem",
-intro:"The Plusquamperfekt is the <b>past before the past</b>: hatte / war + Partizip II. With <b>nachdem</b>, the earlier action goes into the nachdem-clause, one tense step further back than the main clause.",
-form:["Plusquamperfekt: ich <mark>hatte</mark> gemacht · ich <mark>war</mark> gefahren","nachdem + Plusquamperfekt → Hauptsatz im Präteritum / Perfekt","nachdem + Perfekt → Hauptsatz im Präsens"],
-ex:[["Ich [hatte] die Aufgaben [gemacht].","I had done the tasks."],["Ich [war] zur Arbeit [gefahren].","I had driven to work."],["Nachdem ich mit einem Kollegen telefoniert [hatte], [fuhr] ich zur Arbeit.","After I had phoned a colleague, I drove to work."],["Nachdem ich mit einem Kollegen gesprochen [habe], [fahre] ich zur Arbeit.","After I've spoken to a colleague, I drive to work."]],
-tip:"haben or sein? The same as in the Perfekt: verbs of movement and change of state (fahren, kommen, einschlafen) take sein."},
-
-{id:"futur",t:"Futur I",quiz:"Futur I",
-intro:"<b>werden</b> (conjugated, position 2) + <b>Infinitiv</b> at the end. It is used for three things: guesses, plans and orders. For simple future plans Germans often just use the Präsens with a time word.",
-table:[["Person","werden"],["ich","werde"],["du","wirst"],["er / sie / es","wird"],["wir","werden"],["ihr","werdet"],["sie / Sie","werden"]],
-form:["Subjekt + <mark>werden</mark> + … + <mark>Infinitiv</mark>"],
-ex:[["Es [wird] morgen wahrscheinlich [regnen].","Guess: it will probably rain tomorrow."],["Sie [werden] vermutlich bis morgen in Berlin [ankommen].","Guess: they'll probably arrive by tomorrow."],["Wir [werden] im Sommer nach Berlin [reisen].","Plan: we're going to travel to Berlin."],["Ich [werde] im September eine Prüfung [ablegen].","Plan: I'm going to take an exam in September."],["Du [wirst] jetzt sofort dein Zimmer [aufräumen]!","Order: you will tidy your room right now!"],["Morgen [fahre] ich nach Berlin.","Präsens + time word = future."]],
-tip:"Don't mix them up: werden + Infinitiv = Futur · werden + Partizip II = Passiv · würde + Infinitiv = Konjunktiv II."},
-
-{id:"konj2",t:"Konjunktiv II",quiz:"Konjunktiv II",
-intro:"For <b>unreal situations, wishes, advice and polite requests</b>. Most verbs use <b>würde + Infinitiv</b>. sein, haben and the modal verbs have their own form: Präteritum + Umlaut.",
-table:[["Verb","Präteritum","Konjunktiv II"],["sein","war","wäre"],["haben","hatte","hätte"],["können","konnte","könnte"],["müssen","musste","müsste"],["dürfen","durfte","dürfte"],["werden","wurde","würde"]],
-form:["Gegenwart: <mark>wäre / hätte / würde</mark> + Infinitiv","Vergangenheit: <mark>wäre / hätte</mark> + Partizip II"],
-ex:[["Wenn ich Geld [hätte], [würde] ich einen Porsche [kaufen].","If I had money, I'd buy a Porsche."],["Ich [würde] nach Berlin [umziehen], wenn ich an deiner Stelle [wäre].","If I were you, I'd move to Berlin."],["[Hätten] wir doch bloß die erste Wohnung [genommen]!","If only we had taken the first flat!"],["[Wäre] ich doch nur etwas mutiger [gewesen]!","If only I had been a bit braver!"],["[Könnten] Sie mich bitte für künftige Stellen berücksichtigen?","Could you please consider me for future positions?"]],
-tip:"In a wish without wenn, the verb moves to position 1: Hätte ich doch …! = Wenn ich doch … hätte!"},
-
-{id:"relativ",t:"Relativsätze",quiz:"Relativsatz",
-intro:"A relative clause describes a noun. The relative pronoun gets its <b>gender and number from that noun</b>, but its <b>case from its job inside the relative clause</b>. The verb goes to the end.",
-table:[["Kasus","maskulin","feminin","neutral","Plural"],["Nominativ","der","die","das","die"],["Akkusativ","den","die","das","die"],["Dativ","dem","der","dem","denen"],["Genitiv","dessen","deren","dessen","deren"]],
-ex:[["Das ist mein Kollege, [der] hier neu ist.","Nominativ: he is new."],["Das ist der Hund, [den] ich letzte Woche gefunden habe.","Akkusativ: I found him."],["Das sind die Kinder, [denen] meine Oma immer hilft.","Dativ: helfen + Dativ."],["Das ist die Kollegin, [deren] Mann kürzlich gestorben ist.","Genitiv: her husband."],["Das ist mein Freund, [dessen] Katze verschwunden ist.","Genitiv: his cat."],["Das ist der Partner, [auf den] ich immer gewartet habe.","warten auf + Akkusativ."],["Das ist die Kollegin, [mit der] ich heute gesprochen habe.","sprechen mit + Dativ."],["Das ist das Problem, [vor dem] ich Angst habe.","Angst haben vor + Dativ."]],
-tip:"With a preposition, the preposition comes first: …, mit der ich … – never at the end like in English (“the colleague I spoke with”)."},
-
-{id:"gruende",t:"Gründe und Folgen",quiz:"Gründe",
-intro:"Several words give a <b>reason</b> (Grund) or a <b>result</b> (Folge). They mean almost the same – the difference is the <b>word order</b> they need.",
-table:[["Wort","Typ","Wortstellung"],["weil, da","Nebensatz","Verb am Ende"],["denn","Konjunktion","normale Wortstellung, Verb auf Position 2"],["nämlich","Adverb","nach dem Verb, nie am Anfang"],["deshalb, deswegen, daher, darum","Adverb (Folge)","Verb direkt danach"],["wegen","Präposition","+ Genitiv, mit einem Nomen"]],
-ex:[["Anna geht nicht ins Büro, [weil] sie krank [ist].","…because she is ill."],["[Da] Anna krank ist, geht sie nicht ins Büro.","Since Anna is ill, …"],["Anna geht nicht ins Büro, [denn] sie ist krank.","…for she is ill."],["Anna geht nicht ins Büro, sie ist [nämlich] krank.","…she's ill, you see."],["Anna ist krank, [deshalb] geht sie nicht ins Büro.","…that's why she isn't going."],["[Wegen] der Krankheit geht Anna nicht ins Büro.","Because of the illness, …"]],
-tip:"weil / da / denn / nämlich introduce the reason; deshalb / deswegen / daher introduce the result. Spoken: wegen dir = deinetwegen."},
-
-{id:"obwohl",t:"obwohl und trotzdem",quiz:"obwohl / trotzdem",
-intro:"Both show a <b>contrast</b>: something happens although you'd expect the opposite. <b>obwohl</b> starts a Nebensatz (verb at the end). <b>trotzdem</b> is an adverb (verb right after it). As a preposition: <b>trotz</b> + Genitiv.",
-table:[["","Grund (erwartet)","Gegengrund (unerwartet)"],["Nebensatz","weil","obwohl"],["Hauptsatz","deshalb","trotzdem"],["Präposition","wegen","trotz"]],
-ex:[["Anna geht nicht ins Büro, [weil] sie krank ist.","Expected."],["Anna ist krank. [Deshalb] geht sie nicht ins Büro.","Expected."],["Anna ist krank. [Trotzdem] geht sie ins Büro.","Unexpected: she goes anyway."],["Anna geht ins Büro, [obwohl] sie krank ist.","Unexpected: although she is ill."],["[Trotz] der Krankheit geht Anna ins Büro.","Unexpected, with a noun."]],
-tip:"zwar … aber says the same thing: Sie ist zwar krank, aber sie geht ins Büro."},
-
-{id:"bevor",t:"bevor, während und als",quiz:"bevor / während",
-intro:"Time connectors that start a <b>Nebensatz</b> (verb at the end). <b>während</b>: at the same time. <b>bevor</b>: the main clause happens first. <b>als</b>: one moment or period in the past.",
-ex:[["[Während] ich arbeite, höre ich Musik.","While I work, I listen to music."],["[Als] ich gearbeitet habe, habe ich Musik gehört.","When I was working, I listened to music."],["[Bevor] ich eine Entscheidung treffe, überlege ich gut.","Before I make a decision, I think carefully."],["Ich habe gefrühstückt, [bevor] ich zur Arbeit gefahren bin.","I had breakfast before I drove to work."],["[Während] des Kurses darf man nicht telefonieren.","während + Genitiv works as a preposition too."]],
-tip:"When the Nebensatz comes first, the main clause starts with the verb: Bevor ich gehe, rufe ich dich an."},
-
-{id:"zu-inf",t:"zu + Infinitiv",quiz:"zu + Infinitiv",
-intro:"Instead of a dass-clause you can often use <b>zu + Infinitiv</b> when the subject is the same. zu stands right before the infinitive; with separable verbs it goes in the middle: an<b>zu</b>fangen.",
-form:["1. nach Verben: planen, vorhaben, versuchen, anfangen, aufhören, vergessen, lernen, erlauben, empfehlen, sich vorstellen","2. es ist + Adjektiv · es lohnt sich · es macht Spaß","3. Nomen + haben: Lust, Zeit, Angst, einen Plan"],
-ex:[["Wir haben geplant, [dass] wir in Schiras einen Ausflug [machen].","dass-Satz."],["Wir haben geplant, in Schiras einen Ausflug [zu machen].","Same meaning with zu + Infinitiv."],["Ich stelle mir vor, in einem Jahr eine deutsche Prüfung [zu machen].","After a verb."],["Es lohnt sich nicht, die Schuhe [zu kaufen].","After es lohnt sich."],["Es ist schön, dich wieder [zu sehen].","After es ist + Adjektiv."],["Ich habe Angst, eine B2-Prüfung [abzulegen].","After Nomen + haben; separable verb."]],
-tip:"No zu after modal verbs (können, müssen, wollen …) or after lassen, gehen, sehen, hören: Ich möchte schwimmen gehen."},
-
-{id:"brauchen",t:"brauchen … zu",quiz:"brauchen … zu",
-intro:"<b>nicht / kein + brauchen + zu + Infinitiv</b> means “don't have to” – it is the negative of müssen. With <b>nur</b> it means “only have to”.",
-form:["müssen → nicht müssen = <mark>nicht / kein</mark> … <mark>brauchen</mark> … <mark>zu</mark> + Infinitiv"],
-ex:[["Du [musst] ein Geschenk kaufen.","You have to buy a present."],["Du [brauchst kein] Geschenk [zu] kaufen.","You don't need to buy a present."],["Sie [brauchen] mir [nicht zu] helfen.","You don't have to help me."],["Er [braucht keine] Eier [zu] kaufen.","He doesn't need to buy eggs."],["Für die Prüfung [brauchst] du [nur] die Grammatik [zu] lernen.","You only need to learn the grammar."]],
-tip:"Careful: “Du musst nicht” = you don't have to. “Du darfst nicht” = you must not!"},
-
-{id:"partizip",t:"Partizip als Adjektiv",quiz:"Partizip als Adjektiv",
-intro:"Participles can stand in front of a noun like any adjective and take the normal adjective endings. <b>Partizip I</b> (Infinitiv + d) is active and happening right now. <b>Partizip II</b> is passive or already finished.",
-table:[["","Partizip I","Partizip II"],["Bildung","Infinitiv + d: weinend","ge…t / ge…en: geschrieben"],["Beispiel","das weinende Kind","die geschriebene E-Mail"],["Bedeutung","das Kind, das gerade weint","die E-Mail, die schon geschrieben ist"]],
-ex:[["das [weinende] Kind","the crying child (it is crying now)"],["die [geschriebene] E-Mail","the written email (it's finished)"],["Die [steigenden] Preise machen mir Sorgen.","The rising prices worry me."],["Ich habe die [zugeschickten] Unterlagen bekommen.","I received the documents that were sent."]],
-tip:"Turn it back into a relative clause to check the meaning: das weinende Kind = das Kind, das weint."},
-
-{id:"genitiv",t:"Genitiv",quiz:"Genitiv",
-intro:"The Genitiv shows <b>possession</b> (wessen? – whose?) and follows some prepositions: <b>wegen, trotz, während, statt</b>. Masculine and neuter nouns add <b>-s</b> or <b>-es</b>.",
-table:[["Genus","Artikel","Beispiel"],["maskulin","des … -(e)s","das Auto des Mannes"],["neutral","des … -(e)s","die Farbe des Autos"],["feminin","der","die Tasche der Frau"],["Plural","der","das Spielzeug der Kinder"]],
-ex:[["das Auto [des Mannes]","the man's car"],["die Tasche [der Frau] – [Annas] Tasche – die Tasche [von Anna]","von + Dativ is common in speaking."],["[Trotz des] Plans hat es nicht geklappt.","Despite the plan, it didn't work."],["[Trotz der] Schwierigkeiten haben wir es geschafft.","Despite the difficulties, we did it."],["[Wegen des] Problems kommt er später.","Because of the problem he'll come later."]],
-tip:"Names: Annas Tasche – no apostrophe. Short masculine nouns often take -es: des Mannes, des Tages."},
-
-{id:"zweiteilig",t:"Zweiteilige Konnektoren",quiz:"Zweiteilige Konnektoren",
-intro:"Connectors in two parts that link two ideas.",
-table:[["Konnektor","Bedeutung"],["sowohl … als auch","both … and"],["nicht nur …, sondern auch","not only … but also"],["entweder … oder","either … or"],["weder … noch","neither … nor"],["zwar …, aber","it's true that …, but"]],
-ex:[["Ein Lehrer sollte [sowohl] geduldig [als auch] kreativ sein.","A teacher should be both patient and creative."],["Mein Freund ist [nicht nur] intelligent, [sondern auch] sehr fleißig.","My friend is not only clever but also very hard-working."],["Am Wochenende feiern wir [entweder] zu Hause [oder] in einem Café.","We'll celebrate either at home or in a café."],["Ich habe [weder] Geld [noch] Arbeit.","I have neither money nor work."],["Das Auto ist [zwar] teuer, [aber] ich möchte es kaufen.","The car is expensive, but I want to buy it."],["[Weder] hat er sich entschuldigt, [noch] hat er versucht, den Fehler gutzumachen.","At the start of a clause, the verb comes right after weder / noch."]],
-tip:"weder … noch is already negative – never add nicht or kein."},
-
-{id:"je-desto",t:"je … desto",quiz:"je … desto",
-intro:"Links two comparatives: “the more …, the more …”. The je-part is a Nebensatz (verb at the end). After desto / umso + comparative, the verb comes next.",
-form:["<mark>Je</mark> + Komparativ … Verb, <mark>desto / umso</mark> + Komparativ + Verb …"],
-ex:[["[Je] mehr man lernt, [desto] besser wird man.","The more you learn, the better you get."],["[Je] weniger ich schlafe, [umso] müder werde ich.","The less I sleep, the more tired I get."],["[Je] länger du in Deutschland lebst, [desto] besser sprichst du Deutsch.","The longer you live in Germany, the better your German."],["[Je] zuverlässiger der Angestellte ist, [desto] mehr Aufgaben muss er übernehmen.","The more reliable the employee, the more tasks he has to take on."]],
-tip:"Irregular comparatives: viel → mehr · gut → besser · gern → lieber · hoch → höher. mehrere means “several”, not “more”."},
-
-{id:"partikeln",t:"Partikeln denn, ja, doch",quiz:"denn / ja / doch",
-intro:"Small words that don't change the facts but change the <b>tone</b>. They are very common in speaking and make you sound natural.",
-table:[["Partikel","Wirkung","Beispiel"],["denn","friendlier, curious question","Was machst du denn hier?"],["eigentlich","friendlier question, often a new topic","Warum bist du eigentlich so müde?"],["doch","softer request – or strong contradiction","Komm doch rein!"],["ja","surprise, or “as we both know”","Das ist ja unglaublich!"]],
-ex:[["Was machst du [denn] hier?","What are you doing here, then?"],["Warum bist du [eigentlich] so müde?","Why are you so tired, actually?"],["Komm [doch] rein!","Come on in!"],["Das ist [doch] nicht möglich!","That's just not possible!"],["Du bist [ja] schon hier!","Oh, you're already here!"],["Wir haben [ja] keine Zeit.","We don't have time, as you know."]],
-tip:"Listen to the examples: the particle is never stressed."},
-
-{id:"es",t:"Ausdrücke mit es",quiz:"Ausdrücke mit es",
-intro:"<b>es</b> is often used without referring to anything specific.",
-table:[["Verwendung","Beispiel"],["Befinden","Wie geht es dir? – Es geht."],["Wetter","Es regnet. Es ist kalt."],["Tageszeit / Jahreszeit","Es ist schon Abend. Es ist Sommer."],["feste Wendungen","Es gibt … · Es lohnt sich … · Es freut mich …"],["Pronomen","Das Handy ist modern. Es ist neu."],["Platzhalter","Es kommen viele Besucher zum Oktoberfest."]],
-ex:[["Wie geht [es] dir? – [Es] geht mir gut.","How are you? – I'm fine."],["[Es] regnet schon den ganzen Tag.","It's been raining all day."],["[Es] fällt mir schwer, früh aufzustehen.","I find it hard to get up early."],["[Es] kommen jedes Jahr viele Besucher zum Oktoberfest.","Many visitors come to Oktoberfest every year."],["Jedes Jahr kommen viele Besucher zum Oktoberfest.","No es when something else is in position 1."]],
-tip:"Placeholder es disappears when another element takes position 1, and the verb agrees with the real subject: es kommen viele Besucher."},
-
-{id:"verb-praep",t:"Verben mit Präposition",quiz:"Verben mit Präposition",
-intro:"Many verbs and adjectives have a <b>fixed preposition</b>. Learn them together with the case.",
-table:[["Ausdruck","Kasus","Beispiel"],["warten auf","Akk.","Ich warte auf den Bus."],["sich vorbereiten auf","Akk.","Ich bereite mich auf die Prüfung vor."],["sich verlassen auf","Akk.","Auf ihn kann ich mich verlassen."],["aufpassen auf","Akk.","Pass auf dich auf!"],["nachdenken über","Akk.","Ich denke über das Angebot nach."],["denken an","Akk.","Ich denke an dich."],["allergisch sein gegen","Akk.","Er ist allergisch gegen Nüsse."],["sich entscheiden für","Akk.","Ich entscheide mich für die Stelle."],["rechnen mit","Dat.","Damit habe ich nicht gerechnet."],["beitragen zu","Dat.","Jeder trägt zum Erfolg bei."],["sich entschließen zu","Dat.","Ich habe mich zum Umzug entschlossen."],["sich erkundigen nach","Dat.","Er erkundigt sich nach meiner Arbeit."],["Angst haben vor","Dat.","Ich habe Angst vor der Prüfung."]],
-ex:[["Ich habe mich [auf] ein Vorstellungsgespräch vorbereitet.","I prepared for a job interview."],["Passen Sie [auf] sich auf!","Take care of yourself!"],["Ich muss [über] das Angebot nachdenken.","I have to think about the offer."],["Ich denke oft [an] meine Familie.","I often think of my family."],["Mit dieser Antwort habe ich nicht gerechnet.","I didn't expect this answer."],["Worauf wartest du? – Ich warte [darauf], dass er anruft.","wo(r)- / da(r)- + Präposition for things."]],
-tip:"For things: worauf? woran? – darauf, daran. For people: auf wen? an wen? – auf ihn, an sie."}
-];
-
-const FIX=[
-["Zum guten Letzt","Zu guter Letzt"],
-["entschloß","entschloss","After a short vowel: ss."],
-["sich entschließen für","sich entschließen zu","…but: sich entscheiden für."],
-["Die sind die Kinder, denen …","Das sind die Kinder, denen …"],
-["Das ist mein Freund, dessen Katze verschunden ist.","… verschwunden ist."],
-["direntwegen","deinetwegen"],
-["im 1963","1963 / im Jahr 1963"],
-["desto mehrere Aufgaben","desto mehr Aufgaben","mehrere = several; the comparative of viel is mehr."],
-["Sie brauchen nicht mir zu helfen.","Sie brauchen mir nicht zu helfen."],
-["Die Deutsche würden …","Die Deutschen würden …"],
-["die Französer","die Franzosen","n-Deklination"],
-["Der technische Entwiklung hat … Auswirkung auf des Leben.","Die technische Entwicklung hat … Auswirkungen auf das Leben."],
-["… bis heute ist keine Maßnahmen ergriefen wurden.","… bis heute sind keine Maßnahmen ergriffen worden."],
-["in der nationallen Medien","in den nationalen Medien"],
-["Sie habe einen gute Geschmack.","Sie hat einen guten Geschmack."],
-["mit derselben Erfahrungen","mit derselben Erfahrung / mit denselben Erfahrungen"],
-["Der Pullover einlufen","Der Pullover ist eingelaufen."],
-["s. fühlen angesprochen","sich angesprochen fühlen"],
-["Teufelkreis · löschern · Angewonheit · Gebräusche · Schändlinge","Teufelskreis · löchern · Angewohnheit · Gebräuche · Schädlinge"],
-["Die Regierung gibt entweder auf oder bricht ein neuer Krieg aus.","Entweder gibt die Regierung auf, oder es bricht ein neuer Krieg aus."]
-];
-
-/* ---------- score ---------- */
-const today=(()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()})();
-let sc=store.get('b1-score',{d:today,ok:0,n:0});if(sc.d!==today)sc={d:today,ok:0,n:0};
-const showScore=()=>{$('#sOk').textContent=sc.ok;$('#sPct').textContent=sc.n?Math.round(sc.ok/sc.n*100)+'%':'–'};
-const tally=ok=>{sc.n++;if(ok)sc.ok++;store.set('b1-score',sc);showScore()};
-showScore();
-$('#sub').textContent=`Aus deinen Kursnotizen: ${MC.length} Quizfragen, ${GAP.length} Lückensätze, ${CARDS.length} Karteikarten und ${RULES.length} Grammatikregeln.`;
-const fmt=s=>esc(s).replace('___','<span class="gap">&nbsp;</span>');
-const praise=()=>pick(['Richtig!','Genau!','Super!','Sehr gut!','Perfekt!']);
-
-/* ---------- speech ---------- */
-const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
-const synth=('speechSynthesis' in window)?window.speechSynthesis:null;
-let voice=null,rate=store.get('b1-rate',1),tt;
-const toast=m=>{const t=$('#toast');t.textContent=m;clearTimeout(tt);tt=setTimeout(()=>t.textContent='',5000)};
-const pickVoice=()=>{try{const vs=synth.getVoices().filter(v=>/^de([-_]|$)/i.test(v.lang));voice=vs.find(v=>/de[-_]DE/i.test(v.lang)&&/google|natural|neural|online|anna|helena|katja|petra|markus/i.test(v.name))||vs.find(v=>/de[-_]DE/i.test(v.lang))||vs[0]||null}catch(e){}};
-if(synth){pickVoice();try{synth.addEventListener('voiceschanged',pickVoice)}catch(e){synth.onvoiceschanged=pickVoice}}
-const clean=t=>String(t).replace(/[\[\]]/g,'').replace(/\s*\([^)]*\)/g,'').replace(/\bjdn\./g,'jemanden').replace(/\bjdm\./g,'jemandem').replace(/\bjds\./g,'jemandes').replace(/\betw\./g,'etwas').replace(/\bs\. /g,'sich ').replace(/\s[↔=·\/–]\s/g,', ').replace(/…/g,' ').replace(/\s+/g,' ').replace(/^[=↔·,\s]+/,'').trim();
-let curBtn=null;
-const say=(list,btn)=>{
-  if(!synth){toast('Dein Browser kann leider nicht vorlesen. Probiere Chrome, Edge oder Safari.');return}
-  try{synth.cancel();if(curBtn)curBtn.classList.remove('on');
-    if(btn&&btn===curBtn){curBtn=null;return}
-    curBtn=btn||null;if(btn)btn.classList.add('on');
-    if(!voice)pickVoice();
-    list.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(clean(t));u.lang='de-DE';if(voice)u.voice=voice;u.rate=rate*.95;
-      if(i===list.length-1){u.onend=u.onerror=()=>{if(btn)btn.classList.remove('on');if(curBtn===btn)curBtn=null}}
-      synth.speak(u)});
-    if(!voice&&synth.getVoices().length)toast('Keine deutsche Stimme gefunden – installiere eine deutsche Stimme in den Systemeinstellungen für die beste Aussprache.');
-  }catch(e){toast('Vorlesen hat nicht funktioniert.')}
-};
-const sb=(t,l)=>`<button class="say" data-say="${esc(t)}" aria-label="${esc(l||'Anhören: '+clean(t))}" title="Anhören">${SPK}</button>`;
-const showRate=()=>{$('#spdv').textContent=rate<1?'langsam':'normal'};showRate();
-$('#spd').addEventListener('click',()=>{rate=rate<1?1:.7;store.set('b1-rate',rate);showRate();say(['Ich spreche jetzt '+(rate<1?'langsam.':'normal.')])});
-document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-say]');if(b){say([b.dataset.say],b);return}
-  const a=e.target.closest('[data-sayall]');if(a){const r=RULES.find(x=>x.id===a.dataset.sayall);if(r)say(r.ex.map(x=>x[0]),a)}
-});
-
-/* ---------- quiz ---------- */
-const topics=['Alle',...new Set(MC.map(x=>x[0]))];
-let qt=store.get('b1-topic','Alle');if(!topics.includes(qt))qt='Alle';
-let qd=[],qi=0,qok=0,qbad=[],qans=null;
-const chips=()=>{$('#qchips').innerHTML=topics.map(t=>`<button aria-pressed="${t===qt}" data-t="${esc(t)}">${esc(t)}<small>${t==='Alle'?MC.length:MC.filter(x=>x[0]===t).length}</small></button>`).join('')};
-const qStart=list=>{qd=shuf(list||MC.filter(x=>qt==='Alle'||x[0]===qt)).map(x=>({x,o:shuf(x[2])}));qi=0;qok=0;qbad=[];qans=null;qRender()};
-const qRender=()=>{
-  const c=$('#qcard');
-  if(qi>=qd.length){const p=qok/qd.length;
-    c.innerHTML=`<div class="end"><p class="meta" style="justify-content:center">Runde fertig</p><p class="big">${qok} / ${qd.length}</p><p>${p===1?'Fehlerfrei – ausgezeichnet!':p>=.7?'Gut gemacht! Wiederhole die falschen Fragen.':'Weiter üben – schau dir auch die Regeln an.'}</p><div class="row">${qbad.length?`<button class="btn" id="qretry">Falsche wiederholen (${qbad.length})</button>`:''}<button class="btn ghost" id="qagain">Neu mischen</button></div></div>`;return}
-  const {x,o}=qd[qi];
-  c.innerHTML=`<div class="meta"><span class="tag">${esc(x[0])}</span><span>Frage ${qi+1} von ${qd.length}</span></div><div class="bar"><i style="width:${qi/qd.length*100}%"></i></div><p class="q">${fmt(x[1])}</p><div class="opts">${o.map((t,k)=>`<button class="opt" data-k="${k}"><b>${k+1}</b><span>${esc(t)}</span></button>`).join('')}</div><div class="fb" id="qfb"></div>`;
-};
-const solved=x=>{const q=x[1],a=x[2][0];if(q.includes('___'))return q.split(' – ')[0].replace('___',a);const m=q.match(/„([^“]+)“/);return m?m[1]:a};
-const qPick=k=>{const {x,o}=qd[qi];qans=k;const ok=o[k]===x[2][0];
-  if(ok)qok++;else qbad.push(x);tally(ok);
-  document.querySelectorAll('#qcard .opt').forEach((b,j)=>{b.disabled=true;if(o[j]===x[2][0])b.classList.add('ok');else if(j===k)b.classList.add('no')});
-  $('#qfb').innerHTML=`<p><strong class="${ok?'y':'n'}">${ok?praise():'Nicht ganz.'}</strong> ${esc(x[3])}</p><div class="row"><button class="btn" id="qnext">${qi+1<qd.length?'Weiter →':'Ergebnis'}</button><button class="btn ghost" data-say="${esc(solved(x))}">Satz anhören</button></div>`;
-  $('#qnext').focus();
-};
-$('#qchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qt=b.dataset.t;store.set('b1-topic',qt);chips();qStart()});
-$('#qcard').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.id==='qretry')return qStart(qbad.slice());
-  if(b.id==='qagain')return qStart();
-  if(b.id==='qnext'){qi++;qans=null;qRender();return}
-  if(b.classList.contains('opt')&&qans===null)qPick(+b.dataset.k)});
-chips();qStart();
-
-/* ---------- gap fill ---------- */
-const norm=s=>s.trim().toLowerCase().replace(/ß/g,'ss').replace(/\s+/g,' ').replace(/[.!?]$/,'');
-let gd=shuf(GAP),gi=0,gok=0,gdone=false;
-const gRender=()=>{
-  const c=$('#gcard');
-  if(gi>=gd.length){c.innerHTML=`<div class="end"><p class="meta" style="justify-content:center">Alle Sätze geschafft</p><p class="big">${gok} / ${gd.length}</p><div class="row"><button class="btn" id="gagain">Noch einmal</button></div></div>`;return}
-  const [s,a,h]=gd[gi];const [pre,post]=s.split('___');const w=Math.max(...a.map(z=>z.length))+3;gdone=false;
-  c.innerHTML=`<div class="meta"><span class="tag">Lückentext</span><span>Satz ${gi+1} von ${gd.length}</span></div><div class="bar"><i style="width:${gi/gd.length*100}%"></i></div><p class="q">${esc(pre)}<input class="gin" id="gin" style="width:${w}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Fehlendes Wort">${esc(post||'')}</p><p class="hint">Tipp: ${esc(h)}</p><div class="row"><button class="btn" id="gcheck">Prüfen</button><button class="btn ghost" id="gshow">Lösung zeigen</button></div><div class="fb" id="gfb"></div>`;
-  $('#gin').focus({preventScroll:true});
-};
-const gCheck=reveal=>{if(gdone)return;const [,a]=gd[gi];const inp=$('#gin');const v=inp.value;
-  if(!reveal&&!v.trim()){inp.focus();return}
-  const ok=!reveal&&a.some(z=>norm(z)===norm(v));const caseOff=ok&&!a.some(z=>z===v.trim());
-  gdone=true;inp.disabled=true;inp.classList.add(ok?'ok':'no');if(ok)gok++;tally(ok);
-  $('#gcheck').remove();$('#gshow').remove();
-  $('#gfb').innerHTML=`<p><strong class="${ok?'y':'n'}">${ok?praise():reveal?'Lösung:':'Nicht ganz.'}</strong> ${ok&&a.length===1&&!caseOff?'':'Richtig: <b>'+a.map(esc).join(' / ')+'</b>'}${caseOff?' – achte auf Groß- und Kleinschreibung.':''}</p><div class="row"><button class="btn" id="gnext">Weiter →</button><button class="btn ghost" data-say="${esc(gd[gi][0].split(' = ').pop().replace('___',a[0]))}">Satz anhören</button></div>`;
-  $('#gnext').focus();
-};
-$('#gcard').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.id==='gcheck')gCheck(false);else if(b.id==='gshow')gCheck(true);
-  else if(b.id==='gnext'){gi++;gRender()}else if(b.id==='gagain'){gd=shuf(GAP);gi=0;gok=0;gRender()}});
-$('#gcard').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='gin'){e.preventDefault();gCheck(false)}});
-
-/* ---------- flashcards ---------- */
-let known=new Set(store.get('b1-known',[]));
-let dir=store.get('b1-dir','de');let cd=[],flipped=false;
-const cBuild=()=>{cd=shuf(CARDS.filter(c=>!known.has(c[0])));flipped=false;cRender();cList()};
-const cRender=()=>{
-  $('#cleft').textContent=`${cd.length} offen · ${known.size} von ${CARDS.length} gelernt`;
-  $('#cdir').textContent=dir==='de'?'Richtung: Deutsch → Englisch':'Richtung: Englisch → Deutsch';
-  const c=$('#ccard');
-  if(!cd.length){c.innerHTML=`<div class="end"><p class="big">Alle gelernt!</p><p>Du kennst alle ${CARDS.length} Ausdrücke. Setze den Stapel zurück, um noch einmal zu üben.</p><div class="row"><button class="btn" id="cagain">Stapel zurücksetzen</button></div></div>`;return}
-  const [de,en,n]=cd[0];const f=dir==='de'?de:en,b=dir==='de'?en:de;
-  c.innerHTML=`<div class="meta"><span class="tag">${dir==='de'?'Was bedeutet das?':'Wie sagt man das auf Deutsch?'}</span><span>${cd.length} übrig</span></div><div class="facerow">${dir==='de'?sb(de):''}<p class="face">${esc(f)}</p></div>${flipped?`<div class="back"><div class="facerow">${dir==='en'?sb(de):''}<span>${esc(b)}</span></div>${n?`<em>${esc(n)}</em>`:''}${n&&!n.startsWith('(')?' '+sb(n,'Beispiel anhören'):''}</div><div class="row"><button class="btn no" id="cno">← Nochmal</button><button class="btn yes" id="cyes">Weiß ich →</button></div>`:`<div class="row"><button class="btn" id="cflip">Umdrehen</button></div>`}`;
-};
-const cFlip=()=>{if(!cd.length||flipped)return;flipped=true;cRender();$('#cyes').focus()};
-const cAns=ok=>{if(!flipped)return;const c=cd.shift();if(ok){known.add(c[0]);store.set('b1-known',[...known])}else cd.splice(Math.min(cd.length,3+Math.floor(Math.random()*4)),0,c);flipped=false;cRender();cList();const f=$('#cflip');if(f)f.focus()};
-const cList=()=>{const q=norm($('#csearch').value||'');
-  $('#clist').innerHTML=CARDS.filter(c=>!q||norm(c.join(' ')).includes(q)).map(c=>`<li class="${known.has(c[0])?'known':''}">${sb(c[0])}<div><span class="w">${esc(c[0])}</span><span class="m">${esc(c[1])}${c[2]?' · '+esc(c[2]):''}</span></div></li>`).join('')||'<li><span>Nichts gefunden.</span></li>'};
-$('#ccard').addEventListener('click',e=>{const b=e.target.closest('button');
-  if(!b){cFlip();return}
-  if(b.id==='cflip')cFlip();else if(b.id==='cyes')cAns(true);else if(b.id==='cno')cAns(false);else if(b.id==='cagain'){known.clear();store.set('b1-known',[]);cBuild()}});
-$('#cdir').addEventListener('click',()=>{dir=dir==='de'?'en':'de';store.set('b1-dir',dir);flipped=false;cRender()});
-$('#creset').addEventListener('click',()=>{known.clear();store.set('b1-known',[]);cBuild()});
-$('#csearch').addEventListener('input',cList);
-cBuild();
-
-/* ---------- rules ---------- */
-const hl=s=>esc(s).replace(/\[(.+?)\]/g,'<mark>$1</mark>');
-const tbl=t=>`<div class="scroll"><table><thead><tr>${t[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c.split(' · ').map(esc).join('<br>')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-$('#toc').innerHTML='<p>Grammatikregeln</p>'+RULES.map(r=>`<button data-go="${r.id}">${esc(r.t)}</button>`).join('')+'<button data-go="rotstift">Rotstift</button>';
-$('#rules').innerHTML=RULES.map(r=>`<section class="sec" id="r-${r.id}"><h2>${esc(r.t)}</h2><p class="intro">${r.intro}</p>${r.form?`<div class="formel">${r.form.map(f=>`<div>${f}</div>`).join('')}</div>`:''}${r.table?tbl(r.table):''}<h3>Beispiele zum Anhören</h3><ul class="ex">${r.ex.map(([de,en])=>`<li>${sb(de)}<div><span class="de">${hl(de)}</span>${en?`<span class="en">${esc(en)}</span>`:''}</div></li>`).join('')}</ul>${r.tip?`<p class="tip"><b>Achtung:</b> ${esc(r.tip)}</p>`:''}<div class="row"><button class="btn ghost" data-sayall="${r.id}">Alle Beispiele anhören</button><button class="btn" data-practice="${esc(r.quiz)}">${esc(r.t)} üben →</button></div></section>`).join('');
-document.querySelector('.fix').id='r-rotstift';
-$('#fixes').innerHTML=FIX.map(([w,r,n])=>`<li><s>${esc(w)}</s><span style="display:flex;gap:10px;align-items:center"><b>${esc(r)}</b>${r.includes('·')?'':sb(r)}</span>${n?`<small>${esc(n)}</small>`:''}</li>`).join('');
-$('#toc').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;
-  document.querySelectorAll('#toc button').forEach(x=>x.classList.toggle('cur',x===b));
-  $('#r-'+b.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
-$('#rules').addEventListener('click',e=>{const b=e.target.closest('[data-practice]');if(!b)return;
-  qt=topics.includes(b.dataset.practice)?b.dataset.practice:'Alle';store.set('b1-topic',qt);chips();qStart();location.hash='quiz';show();window.scrollTo(0,0)});
-
-/* ---------- views + keys ---------- */
-const views=['quiz','luecken','karten','regeln'];
-let cur='quiz';
-const show=()=>{const h=location.hash.slice(1);cur=views.includes(h)?h:'quiz';
-  views.forEach(v=>{$('#v-'+v).classList.toggle('on',v===cur);document.querySelector(`.tabs [data-v="${v}"]`).setAttribute('aria-selected',v===cur)});
-  if(cur==='luecken'&&!$('#gcard').innerHTML)gRender()};
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.v;show()}});
-window.addEventListener('hashchange',show);show();
-document.addEventListener('keydown',e=>{
-  if(e.target.matches('input')||e.metaKey||e.ctrlKey||e.altKey)return;
-  if(cur==='quiz'){if(qans===null&&/^[1-4]$/.test(e.key)&&qd[qi]){qPick(+e.key-1)}}
-  if(cur==='karten'){
-    if(e.key===' '&&!e.target.matches('button')){e.preventDefault();cFlip()}
-    else if(e.key==='ArrowRight')cAns(true);else if(e.key==='ArrowLeft')cAns(false)}
-});
-}
-</script>
 </body>
 </html>
